@@ -1,0 +1,70 @@
+This page describes the process to update the project Foxhound with upstream Firefox.
+
+Project Foxhound is branched from the Firefox **release ** branch.
+
+_Note that this is an expert task and requires a good understanding of the codebase._
+
+Here are the update steps:
+
+# Clone Repositories Locally
+
+Create a fork of the foxhound repo:
+```
+git clone git@github.com:SAP/project-foxhound.git
+```
+Change into the freshly checked out repo:
+```
+cd project-foxhound
+```
+
+Add the firefox upstream repository as a remote:
+```
+git add remote gecko https://github.com/mozilla/gecko-dev.git
+git fetch gecko 
+```
+Checkout the gecko release branch:
+```
+git checkout -b firefox-upstream gecko/release
+```
+
+# (Optional) Update firefox branch on Foxhound
+
+Push the firefox release branch to GitHub:
+```
+git push origin HEAD:firefox-upstream
+```
+
+# Prepare Merge branches
+
+Get your branches ready for merging. First create a new branch to do the merging:
+```
+git checkout -b merge-upstream origin/main
+```
+Now do the merge:
+```
+git merge firefox-upstream
+```
+# Fix Merge conflicts
+
+It is likely that there will be lots of merge conflicts, which need to be fixed.
+This is a tricky task which needs deep knowledge of the code base to make sure nothing gets broken.
+Once the conflicts have been fixed, commit to the local merge branch.
+Now check locally that everything builds and starts without crashes.
+
+# Push to GitHub
+Push your update to GitHub:
+```
+git push origin HEAD:upstream-merge
+```
+
+And then open a pull request! Thanks for contributing!
+
+
+
+
+
+
+
+
+
+
