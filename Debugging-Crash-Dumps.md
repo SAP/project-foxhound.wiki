@@ -40,9 +40,12 @@ For more information see firefox docs: https://firefox-source-docs.mozilla.org/s
 
 # Dump Anaylsis
 The crash reporter should produce dump files like this:
-
 ```
 4feec7d3-ff98-40ac-a574-ea575b53c48b.dmp
+```
+Under Linux the dump files are creating the in following directory:
+```
+${HOME}/.firefox/Crash Reports/pending
 ```
 The dump files can be analysed with a combination of the minidump stackwalk took and the debug symbols.
 
