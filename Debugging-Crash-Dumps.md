@@ -123,3 +123,4 @@ Thread 0 MainThread (crashed)
 # Other Info
 
 https://hacks.mozilla.org/2022/06/everything-is-broken-shipping-rust-minidump-at-mozilla/
+https://hacks.mozilla.org/2021/05/improving-firefox-stability-on-linux/
