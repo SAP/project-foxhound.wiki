@@ -36,20 +36,77 @@ Finally, add some Playwright specific options and create a zip file:
 ```
 bash archive.sh foxhound-playwright.zip
 ```
-This zip file can be unpacked and used as a path for playwright options:
 
-```JavaScript
-const { firefox } = require('playwright');  // Or 'firefox' or 'webkit'.
-
-options = {
-    executablePath: "path/to/unpacked/zip",
-};
-
-const browser = await firefox.launch(options);
-
-...
+## Running
+This zip file can be unpacked and used as a path for playwright options.
+For example, create a simple node project with the following ```package.json```:
+```json
+{
+    "name": "playwright-foxhound",
+    "version": "1.0.0",
+    "description": "Testing playwright with foxhound",
+    "main": "index.js",
+    "scripts": {
+	"go": "node index.js"
+    },
+    "author": "",
+    "license": "ISC",    
+    "dependencies": {
+	"playwright": "1.21.1"
+    }
+}
 ```
-Enjoy!
+And the following ```index.js```:
+```JavaScript
+const { firefox } = require('playwright');
+
+(async () => {
+    options = {
+        // Path to unzipped files
+        executablePath: "bin/firefox/firefox",
+    };
+
+    console.log("Starting browser");
+    const browser = await firefox.launch(options);
+    console.log("Browser Version:", browser.version(), "connected:", browser.isConnected());
+    const context = await browser.newContext();
+
+    // Add hooks to extract taint information
+    context.addInitScript(
+        { content: "window.addEventListener('__taintreport', (r) => { _playwright_taint_report(r.detail); });"}
+    );
+    context.exposeBinding("__playwright_taint_report", async function (source, value) {
+        console.log(value);
+    });
+
+    console.log("Loading new page");
+    const page = await context.newPage();
+
+    console.log("Navigating");
+    await page.goto("https://domgo.at/cxss/example/1?payload=abcd&sp=x#12345");
+
+    await browser.close();
+})();
+```
+You can setup and run using:
+```
+npm install
+npm run go
+```
+Which should produce the following output:
+```
+
+```
+
+## Debugging
+Playwright has a load of undocumented debug options, to use them, run:
+```
+DEBUG="pw:browser,pw:api,pw:proxy,pw:protocol,pw:error" npm run go
+```
+or for everything:
+```
+DEBUG="pw:*" npm run go
+```
 
 
 
