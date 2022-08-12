@@ -65,7 +65,7 @@ const { firefox } = require('playwright');
 (async () => {
     options = {
         // Path to unzipped files
-        executablePath: "bin/firefox/firefox",
+        executablePath: "firefox/firefox",
     };
 
     console.log("Starting browser");
@@ -75,7 +75,7 @@ const { firefox } = require('playwright');
 
     // Add hooks to extract taint information
     context.addInitScript(
-        { content: "window.addEventListener('__taintreport', (r) => { _playwright_taint_report(r.detail); });"}
+        { content: "window.addEventListener('__taintreport', (r) => { __playwright_taint_report(r.detail); });"}
     );
     context.exposeBinding("__playwright_taint_report", async function (source, value) {
         console.log(value);
@@ -97,7 +97,19 @@ npm run go
 ```
 Which should produce the following output:
 ```
-
+Starting browser
+Browser Version: 98.0.2 connected: true
+Loading new page
+Navigating
+{
+  subframe: false,
+  loc: 'https://domgo.at/cxss/example/1?payload=abcd&sp=x#12345',
+  parentloc: 'https://domgo.at/cxss/example/1?payload=abcd&sp=x#12345',
+  referrer: '',
+  str: 'Welcome <b>12345</b>!!',
+  sink: 'innerHTML',
+  stack: {}
+}
 ```
 
 ## Debugging
