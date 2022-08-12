@@ -28,13 +28,15 @@ bash build.sh
 ```
 from the ```browser_patches/firefox``` directory. This will take a while!
 
+**Note**: The current version of Foxhound sometimes fails with an error about gkrust. This is caused by out-of-memory and can usually be solved by running build again.
+
 For more help debugging Foxhound builds, see the [Firefox documentation](https://firefox-source-docs.mozilla.org/setup/index.html).
 
 ## Package
 Finally, add some Playwright specific options and create a zip file:
 
 ```
-bash archive.sh foxhound-playwright.zip
+bash archive.sh /path/to/foxhound-playwright.zip
 ```
 
 ## Running
