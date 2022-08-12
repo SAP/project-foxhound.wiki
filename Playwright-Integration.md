@@ -30,7 +30,26 @@ from the ```browser_patches/firefox``` directory. This will take a while!
 
 For more help debugging Foxhound builds, see the [Firefox documentation](https://firefox-source-docs.mozilla.org/setup/index.html).
 
+## Package
+Finally, add some Playwright specific options and create a zip file:
 
+```
+bash archive.sh foxhound-playwright.zip
+```
+This zip file can be unpacked and used as a path for playwright options:
+
+```JavaScript
+const { firefox } = require('playwright');  // Or 'firefox' or 'webkit'.
+
+options = {
+    executablePath: "path/to/unpacked/zip",
+};
+
+const browser = await firefox.launch(options);
+
+...
+```
+Enjoy!
 
 
 
