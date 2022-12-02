@@ -43,13 +43,21 @@ The crash reporter should produce dump files like this:
 ```
 4feec7d3-ff98-40ac-a574-ea575b53c48b.dmp
 ```
+## Linux
 Under Linux the dump files are creating the in following directory:
 ```
 ${HOME}/.firefox/Crash Reports/pending
 ```
-The dump files can be analysed with a combination of the minidump stackwalk took and the debug symbols.
+## Windows
+On windows the dump files are here:
+```
+%APPDATA%\Mozilla\Firefox\Crash Reports\
+```
+Also see here for more information: https://support.mozilla.org/en-US/kb/mozillacrashreporter
 
 ## Minidump Stackwalk
+The dump files can be analysed with a combination of the minidump stackwalk took and the debug symbols.
+
 Install minidump-stackwalk from here: https://github.com/rust-minidump/rust-minidump/tree/main/minidump-stackwalk
 
 ## Analysis
