@@ -1,6 +1,6 @@
 This page describes the process to update the project Foxhound with upstream Firefox.
 
-Project Foxhound is branched from the Firefox **release ** branch.
+Project Foxhound is branched from the Firefox **release** branch.
 
 _Note that this is an expert task and requires a good understanding of the codebase._
 
@@ -58,6 +58,12 @@ git push origin HEAD:upstream-merge
 ```
 
 And then open a pull request! Thanks for contributing!
+
+# Versioning
+
+To find out which commits correspond to a certain Firefox commit, check here: https://github.com/mozilla/gecko-dev/commits/release/browser/config/version_display.txt
+
+To find out which commits are used by Playwright, check here: https://github.com/microsoft/playwright/commits/main/browser_patches/firefox/UPSTREAM_CONFIG.sh
 
 
 
