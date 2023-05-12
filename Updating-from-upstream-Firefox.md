@@ -63,6 +63,11 @@ And then open a pull request! Thanks for contributing!
 
 To find out which commits correspond to a certain Firefox commit, check here: https://github.com/mozilla/gecko-dev/commits/release/browser/config/version_display.txt
 
+Another way to find a commit corresponding to a particular verison:
+```bash
+git log --author="Mozilla Releng Treescript" | grep -B 5 105_.*_RELEASE  | head
+```
+
 To find out which commits are used by Playwright, check here: https://github.com/microsoft/playwright/commits/main/browser_patches/firefox/UPSTREAM_CONFIG.sh
 
 
