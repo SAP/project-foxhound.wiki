@@ -129,7 +129,17 @@ Thread 0 MainThread (crashed)
      r15 = 0x0000000000000001    rip = 0x0000010be2dae64a
     Found by: call frame info
 ```
+# Script It!
+Here's a handy bash script to process a bunch of files at once:
+```bash
+#!/bin/bash
 
+for i in *.dmp; do
+    [ -f "$i" ] || break
+    echo ${i}
+    minidump-stackwalk --verbose=trace --cyborg=${i}.json --pretty ${i} --symbols-path=../symbols/ > ${i}.log
+done
+```
 
 # Other Info
 
