@@ -145,3 +145,4 @@ done
 
 https://hacks.mozilla.org/2022/06/everything-is-broken-shipping-rust-minidump-at-mozilla/
 https://hacks.mozilla.org/2021/05/improving-firefox-stability-on-linux/
+https://firefox-source-docs.mozilla.org/contributing/debugging/debugging_firefox_with_gdb.html
