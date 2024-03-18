@@ -11,7 +11,7 @@ The idea is to have a smaller area which is regularly garbage collected in order
 
 During nursery garbage collection, JavaScript objects are _traced_ (Tracing.cpp), starting from _rooted_ objects which
 are accessible from the current context. Any accessible objects are then _tenured_ and moved to the long-lived arena (Tenuring.cpp).
-The nursery is then considered cleared and all previously allocated objects can be overwritten. Note that the
+The nursery is then _swept_ and all previously allocated objects can be overwritten. Note that the
 nursery can also be _poisoned_ so that the memory can't be reused (access will cause a crash), but this is only
 activated in debug mode.
 
@@ -28,12 +28,17 @@ During the tenuring process, Strings are also sometimes atomized (i.e. replaced 
 > This has been explicitly disabled for tainted strings to avoid losing the taint information.
 
 ### External Links
+Some links I found helpful:
 
  * https://firefox-source-docs.mozilla.org/js/gc.html
  * https://hacks.mozilla.org/2015/07/compacting-garbage-collection-in-spidermonkey/
  * https://blog.mozilla.org/javascript/2013/07/18/clawing-our-way-back-to-precision/
 
 ## StringTaint Collection
+StringTaint objects (Taint.h) contain a pointer to a vector of TaintRanges. This pointer is created by a plain old ```new``` and destroyed with a ```delete``` via the ```clear()``` method. The ```clear()``` method calls have been added to the ```finalize()``` StringType methods, ensuring that tenured Strings will also free the TaintRange pointers.
+
+However, the finalize methods are *not* called during nursery sweeping, risking memory leaks. To get around this, Foxhound keeps a separate list of all Strings created in the nursery. During sweeping, the list is iterated, and for all Strings not moved to tenured area, the clear method is called. This is important as any dangling pointers left over can cause hard-to-debug crashes.
 
 ## Gotchas
+
 
