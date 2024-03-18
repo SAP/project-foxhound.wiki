@@ -40,5 +40,56 @@ StringTaint objects (Taint.h) contain a pointer to a vector of TaintRanges. This
 However, the finalize methods are *not* called during nursery sweeping, risking memory leaks. To get around this, Foxhound keeps a separate list of all Strings created in the nursery. During sweeping, the list is iterated, and for all Strings not moved to tenured area, the clear method is called. This is important as any dangling pointers left over can cause hard-to-debug crashes.
 
 ## Gotchas
+There are a few things to look out for when dealing with ```JSString``` object creation.
+
+For example, consider creation of a new String object with a buffer containing the string characters. On creation of the string, Spidermonkey will check whether there is enough memory available in the nursery. If the nursery is full and there is not sufficient space, a GC can be triggered, moving objects to the nursery and sweeping all others. If GC has been disabled, or insufficient space is freed, the string is created directly in the tenured arena.
+
+This means that any non-rooted Strings (also Strings created in the same function) are in danger of being freed and therefore no longer valid after creating a new String. This happened recently in https://github.com/SAP/project-foxhound/blob/b4da37289b6daae0713f419eb796320ae1b077f3/js/src/vm/JSONParser.cpp#L737
+
+In more detail, here is the (broken) code snippet with some comments to explain what is happening:
+
+```JavaScript
+template <typename CharT>
+template <JSONStringType ST, typename ParserT>
+inline bool JSONFullParseHandler<CharT>::setStringValue(
+    StringBuilder& builder, const ParserT* parser) {
+  JSString* str;
+  if constexpr (ST == JSONStringType::PropertyName) {
+    str = builder.buffer.finishAtom();
+  } else {
+    // Here we create a new String, which can be in the nursery (depending on gcHeap).
+    str = builder.buffer.finishString(gcHeap);
+  }
+  if (!str) {
+    return false;
+  }
+
+  // TaintFox: Add taint operation.
+  if (str->taint().hasTaint()) {
+    // CurrentJsonPath also creates a string from the JSON parsing context.
+    // This can also be in the nursery, and if the nursery is full, can lead to a GC
+    // In the case of a GC, str will be swept as it is not rooted!
+    JSString* jsonPath = parser ? parser->CurrentJsonPath() : nullptr;
+    TaintOperation op = jsonPath ?
+      TaintOperationFromContextJSString(cx, "JSON.parse", true, jsonPath) :
+      TaintOperationFromContext(cx, "JSON.parse", true);
+    // Now str will no longer be valid if a GC occured.
+    str->taint().extend(op);
+  }
+
+  v = JS::StringValue(str);
+  return true;
+}
+
+```
+
+In order to counter this:
+
+ * Create rooted strings (using the ```RootedString``` object or ```Rooted<JSString*>```). Rooting will prevent the GC sweeping these objects. 
+ * Avoid creating new strings when a unrooted JSString has been created (as was the case above).
+
+
+
+
 
 
