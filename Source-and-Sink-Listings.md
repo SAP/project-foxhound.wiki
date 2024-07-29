@@ -1,5 +1,11 @@
 Extract the source and sink names using these handy commands:
 
+# Dynamic activation of sources and sinks
+
+Sources and sinks can now be activated dynamically in about:config or via this file:
+
+https://github.com/SAP/project-foxhound/blob/main/modules/libpref/init/all.js
+
 # Sources
 
 ```bash
