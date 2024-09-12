@@ -21,6 +21,7 @@ Now comes the fun part - updating and merging from Firefox upstream.
  - Switch to the Foxhound main branch
  - Merge the specific commit to main
  - Fix merge conflicts, compile issues and runtime crashes
+ - Update the [.PLAYWRIGHT_VERSION](https://github.com/SAP/project-foxhound/blob/main/.PLAYWRIGHT_VERSION) file
 
 ## Create Pull Request
 Once running, create a pull request to merge to the new version.
