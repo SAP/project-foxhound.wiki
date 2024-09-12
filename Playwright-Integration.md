@@ -1,43 +1,15 @@
-This page contains instructions for building the foxhound browser with browser automation support from Playwright.
+This page contains instructions for building and using the Foxhound browser with browser automation support from Playwright.
 [Playwright](https://github.com/microsoft/playwright) is a browser automation framework from Microsoft.
 
-## Clone Playwright
+Follow the build instructions in [Building Foxhound (with playwright integration)](https://github.com/SAP/project-foxhound/wiki/Building-Foxhound-(with-playwright-integration)).
 
-First clone the playwright repository and checkout version v1.21.1:
-```
-git clone --branch v1.21.1 https://github.com/microsoft/playwright.git
-```
-Update the [UPSTREAM_CONFIG.sh](https://github.com/microsoft/playwright/blob/main/browser_patches/firefox/UPSTREAM_CONFIG.sh) file in ```browser_patches/firefox``` to point to the Foxhound Github:
-```
-REMOTE_URL="https://github.com/SAP/project-foxhound"
-BASE_BRANCH="main"
-BASE_REVISION="37f943b5a377a56a207e0083da3f5a15379dcf48"
-```
+Generally, running `bash build.sh -p` in the Foxhound root directory should suffice.
 
-## Checkout Foxhound
-Checkout Foxhound and apply the playwright patches by running:
-```
-bash prepare_checkout.sh firefox
-```
-From the ```browser_patches``` directory of playwright. This will checkout Foxhound by default in ```~/firefox``` but can be changed by setting the ```FF_CHECKOUT_PATH``` environment variable. The git history should show the latest Foxhound history with an additional playwright commit.
-
-## Build Foxhound
-To build Foxhound, run
-```
-bash build.sh
-```
-from the ```browser_patches/firefox``` directory. This will take a while!
-
-**Note**: The current version of Foxhound sometimes fails with an error about gkrust. This is caused by out-of-memory and can usually be solved by running build again.
+**Note**: The current version of Foxhound sometimes fails with an error about gkrust. This is caused by out-of-memory and can usually be solved by running the build again. If you use the `build.sh` script, this is done by passing the (`-s`) flag to avoid starting anew.
 
 For more help debugging Foxhound builds, see the [Firefox documentation](https://firefox-source-docs.mozilla.org/setup/index.html).
 
-## Package
-Finally, add some Playwright specific options and create a zip file:
-
-```
-bash archive.sh /path/to/foxhound-playwright.zip
-```
+Once the build is complete, the build script prints the location of a zip file containing the Foxhound binary with the Playwright configuration added on top.
 
 ## Running
 This zip file can be unpacked and used as a path for playwright options.
@@ -54,10 +26,13 @@ For example, create a simple node project with the following ```package.json```:
     "author": "",
     "license": "ISC",    
     "dependencies": {
-	"playwright": "1.21.1"
+	"playwright": "1.46.0"
     }
 }
 ```
+
+The version of Playwright matching the current Foxhound version can be found under [.PLAYWRIGHT_VERSION](https://github.com/SAP/project-foxhound/blob/main/.PLAYWRIGHT_VERSION) or in the release description.
+
 And the following ```index.js```:
 ```JavaScript
 const { firefox } = require('playwright');
