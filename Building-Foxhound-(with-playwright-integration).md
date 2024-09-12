@@ -33,7 +33,7 @@ To build Firefox, `mach` can automatically download required toolchains for you 
 
 In the preparation phase, this script tries to ensure the worktree contains everything to build Foxhound. This entails deleting stale playwright leftovers (i.e., the `juggler` directory), clobbering the build, running bootstrap, etc. This phase always has the side effect that previously built object files might get stale and require rebuilds, e.g., due to copying the juggler directory again. If you want to resume a build that crashed or failed due to a compilation error, running the preparation phase would greatly increase the build time without any added benefit. So, for incremental builds, provide `-s` to reduce build time.
 
-### Playwrigth integration
+### Playwright integration
 
 To add playwright support, we first have to check out the playwright git repository and select the appropriate branch. The folder structure will look like this, assuming you have not renamed the Foxhound directory:
 
