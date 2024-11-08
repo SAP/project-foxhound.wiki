@@ -50,11 +50,13 @@ const { firefox } = require('playwright');
 
     // Add hooks to extract taint information
     context.addInitScript(
-        { content: "window.addEventListener('__taintreport', (r) => { __playwright_taint_report(r.detail); });"}
+        { content: "window.addEventListener('__taintreport', (r) => { __playwright_taint_report(r.detail, r.detail.str.taint); });"}
     );
-    context.exposeBinding("__playwright_taint_report", async function (source, value) {
+    context.exposeBinding("__playwright_taint_report", async function (source, value, taint) {
         console.log(value);
+        console.log(JSON.stringify(taint, null, 2));
     });
+
 
     console.log("Loading new page");
     const page = await context.newPage();
@@ -87,8 +89,10 @@ Navigating
 }
 ```
 
+Followed by the lengthy taint flow formatted as JSON.
+
 ## Debugging
-Playwright has a load of undocumented debug options, to use them, run:
+Playwright has a load of undocumented debug options. To use them, run:
 ```
 DEBUG="pw:browser,pw:api,pw:proxy,pw:protocol,pw:error" npm run go
 ```
