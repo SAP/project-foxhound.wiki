@@ -18,6 +18,8 @@ Foxhound has been used in a wide range of academic publications. Among others:
 
 * [Information flow control for comparative privacy analyses](https://link.springer.com/article/10.1007/s10207-024-00886-0) (International Journal of Information Security '24)
 
+* [Do (Not) Follow the White Rabbit: Challenging the Myth of Harmless Open Redirection](https://www.ndss-symposium.org/wp-content/uploads/[2025-523-paper.pdf](https://www.ndss-symposium.org/wp-content/uploads/2025-523-paper.pdf) (NDSS '25)
+
 * [Dynamic Security Analysis of JavaScript: Are We There Yet?](https://www.dais.unive.it/~calzavara/papers/www25.pdf) (WWW ’25)
 
 If you have used Foxhound in a publication and want us to list it, please [open an issue](https://github.com/SAP/project-foxhound/issues/new)!
