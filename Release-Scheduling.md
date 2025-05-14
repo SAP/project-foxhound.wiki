@@ -1,5 +1,17 @@
 High level plan for releases and versioning. As Foxhound is mainly used together with Playwright automation framework, new releases are done to coincide with releases of Playwright.
 
+# Release History
+This table keeps track of past, present and planned releases of Foxhound, together with the corresponding Firefox and Playwright versions.
+
+| Foxhound Version | Status | Firefox Commit | Playwright Version | Issue | PR |
+| --- | --- | --- | --- | --- | --- |
+| v134.0 | Planned | [4764531b2bb14867dde520d74f6a3c88690e0751](https://github.com/SAP/project-foxhound/commit/4764531b2bb14867dde520d74f6a3c88690e0751) | [1.51](https://github.com/microsoft/playwright/tree/release-1.51) | [272](https://github.com/SAP/project-foxhound/issues/272) | [TBD](https://github.com/SAP/project-foxhound/pull/) |
+| v130.0 | Planned | [bc78b98043438d8ee2727a483b6e10dedfda883f](https://github.com/SAP/project-foxhound/commit/bc78b98043438d8ee2727a483b6e10dedfda883f) | [1.49](https://github.com/microsoft/playwright/tree/release-1.49) | [252](https://github.com/SAP/project-foxhound/issues/252) | [288](https://github.com/SAP/project-foxhound/pull/288) |
+| v128.0 | Merged | [cf0397e3ba298868fdca53f894da5b0d239dc09e](https://github.com/SAP/project-foxhound/commit/cf0397e3ba298868fdca53f894da5b0d239dc09e) | [1.48](https://github.com/microsoft/playwright/tree/release-1.48) | [251](https://github.com/SAP/project-foxhound/issues/251) | [262](https://github.com/SAP/project-foxhound/pull/262) |
+| [v126.0](https://github.com/SAP/project-foxhound/releases/tag/v126.0) | Released | [4c9a3f8e2db68ae0a8fcf6bbf0574e3c0549ff49](https://github.com/SAP/project-foxhound/commit/4c9a3f8e2db68ae0a8fcf6bbf0574e3c0549ff49) | [1.47](https://github.com/microsoft/playwright/tree/release-1.47) | [223](https://github.com/SAP/project-foxhound/issues/223) | [244](https://github.com/SAP/project-foxhound/pull/244) |
+| [v125.0.1](https://github.com/SAP/project-foxhound/releases/tag/v125.0) | Released | [bd7e0ac24a6fb1cddde3e45ea191b7abcc90cf56](https://github.com/SAP/project-foxhound/commit/bd7e0ac24a6fb1cddde3e45ea191b7abcc90cf56) | [1.46](https://github.com/microsoft/playwright/tree/release-1.46) | [221](https://github.com/SAP/project-foxhound/issues/221) | [224](https://github.com/SAP/project-foxhound/pull/224) |
+| [v123.0](https://github.com/SAP/project-foxhound/releases/tag/v123.0) | Released | [f8704c84a751716bad093b9bdc482db53fe5b3ea](https://github.com/SAP/project-foxhound/commit/f8704c84a751716bad093b9bdc482db53fe5b3ea) | [1.44](https://github.com/microsoft/playwright/tree/release-1.44) | - | [210](https://github.com/SAP/project-foxhound/pull/210) |
+
 # Release Steps
 Foxhound development is done on top of the current Playwright patch (in other words Foxhound will always be one release behind Playwright).
 Performing the release means tagging the release (of Playwright n-1) and then updating the Firefox code to the next version.
