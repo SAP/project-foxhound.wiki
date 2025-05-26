@@ -19,12 +19,12 @@ cd project-foxhound
 
 Add the firefox upstream repository as a remote:
 ```
-git add remote gecko https://github.com/mozilla/gecko-dev.git
-git fetch gecko 
+git add remote mozilla https://github.com/mozilla-firefox/firefox.git
+git fetch mozilla 
 ```
 Checkout the gecko release branch:
 ```
-git checkout -b firefox-upstream gecko/release
+git checkout -b firefox-upstream mozilla/release
 ```
 
 # (Optional) Update firefox branch on Foxhound
@@ -61,7 +61,9 @@ And then open a pull request! Thanks for contributing!
 
 # Versioning
 
-To find out which commits correspond to a certain Firefox commit, check here: https://github.com/mozilla/gecko-dev/commits/release/browser/config/version_display.txt
+To find out which commits correspond to a certain Firefox commit, check here:
+ - Foxhound: https://github.com/SAP/project-foxhound/blob/main/browser/config/version.txt
+ - Firefox: https://github.com/mozilla-firefox/firefox/commits/release/browser/config/version_display.txt
 
 Another way to find a commit corresponding to a particular verison:
 ```bash
