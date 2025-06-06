@@ -24,6 +24,10 @@ Foxhound is used in both industrial settings and academia. We collect publicatio
 
 Foxhound is open source, and we are happy to accept external contributions. As the code base is very large and getting started is somewhat challenging, we also provide some advice on how to start hacking and debugging Foxhound.
 
+### Adding Test Cases
+A simple way to contribute is to add test cases for issues you found with Foxhound. This enables us to reproduce them and, hopefully, fix them. This is done via Mochi Tests.
+- [Adding Mochi tests](https://github.com/SAP/project-foxhound/wiki/Adding-Mochi-Tests)
+
 ### Developing
 - [Different String Types Used in Firefox](https://github.com/SAP/project-foxhound/wiki/Firefox-String-Type)
 - [How the Garbage Collector Works](https://github.com/SAP/project-foxhound/wiki/Garbage-Collection-in-Spidermonkey)
