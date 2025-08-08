@@ -71,6 +71,40 @@ git log --author="Mozilla Releng Treescript" | grep -B 5 105_.*_RELEASE  | head
 
 To find out which commits are used by Playwright, check here: https://github.com/microsoft/playwright/commits/main/browser_patches/firefox/UPSTREAM_CONFIG.sh
 
+## Updating to a Playwright version
+
+This guide uses [Playwright 1.53](https://github.com/SAP/project-foxhound/issues/318) as an example
+
+1. Check out the current main branch
+```sh
+git switch main
+git pull
+```
+2. Create a merge branch
+```sh
+git switch -c playwright-1.53
+```
+
+3. Add Mozilla remote and fetch commits
+```sh
+git remote add mozilla https://github.com/mozilla/gecko-dev.git
+git fetch mozilla
+```
+4. Create a branch pointing to the upstream commit
+
+```sh
+git switch -c upstream-merge-pw153
+git reset --hard 9cbfae27052e4aaeb064d2d08e7e869f31ee4288
+```
+
+5. Now the merge, aka the fun, starts
+
+```sh
+git switch playwright-1.53
+git merge upstream-merge-pw153
+```
+
+
 
 
 
