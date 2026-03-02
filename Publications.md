@@ -22,5 +22,7 @@ Foxhound has been used in a wide range of academic publications. Among others:
 
 * [Dynamic Security Analysis of JavaScript: Are We There Yet?](https://www.dais.unive.it/~calzavara/papers/www25.pdf) (WWW ’25)
 
+* [Finding Behavioural Biometrics Scripts on the Web Using Dynamic Taint Analysis](https://madweb.work/papers/2026/madweb26-paper23.pdf) (MadWeb '26)
+
 If you have used Foxhound in a publication and want us to list it, please [open an issue](https://github.com/SAP/project-foxhound/issues/new)!
 
