@@ -24,5 +24,7 @@ Foxhound has been used in a wide range of academic publications. Among others:
 
 * [Finding Behavioural Biometrics Scripts on the Web Using Dynamic Taint Analysis](https://madweb.work/papers/2026/madweb26-paper23.pdf) (MadWeb '26)
 
+* [DOM-XSS Detection via Webpage Interaction Fuzzing and URL Component Synthesis](https://www.ndss-symposium.org/wp-content/uploads/2026-s1467-paper.pdf) (NDSS '26)
+
 If you have used Foxhound in a publication and want us to list it, please [open an issue](https://github.com/SAP/project-foxhound/issues/new)!
 
