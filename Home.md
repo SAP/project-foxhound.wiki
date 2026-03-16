@@ -10,9 +10,9 @@ If you want to build Foxhound manually, for example, to use it under Windows or 
 
 ## Using Foxhound
 
-You can either use Foxhound interactively, e.g., by writing an extension to display taint flows, or via a browser automation framework such as Playwright.
+You can either use Foxhound interactively, e.g., by using or writing an extension to display taint flows, or via a browser automation framework such as Playwright.
 
-General information on the direct usage is provided under [Observing Taint Flows](https://github.com/SAP/project-foxhound/wiki/Observing-Taint-Flows). For an example, to get started with Playwright, please check out [Playwright Integration](https://github.com/SAP/project-foxhound/wiki/Playwright-Integration).
+General information on the direct usage is provided under [Observing Taint Flows](https://github.com/SAP/project-foxhound/wiki/Observing-Taint-Flows). If you want to test Foxhound, we recommend starting out with [an existing integration](https://github.com/SAP/project-foxhound/wiki/Visualizing-Taint-Flows). For example, to get started with Playwright, please check out [Playwright Integration](https://github.com/SAP/project-foxhound/wiki/Playwright-Integration).
 
 A list of available taint sources and sinks is provided under [Source and Sink Listings](https://github.com/SAP/project-foxhound/wiki/Source-and-Sink-Listings).
 
