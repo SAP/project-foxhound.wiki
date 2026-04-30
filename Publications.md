@@ -26,7 +26,7 @@ Foxhound has been used in a wide range of academic publications. Among others:
 
 * [DOM-XSS Detection via Webpage Interaction Fuzzing and URL Component Synthesis](https://www.ndss-symposium.org/wp-content/uploads/2026-s1467-paper.pdf) (NDSS '26)
 
-* [In the DOM We Trust: Exploring the Hidden Dangers of Reading from the DOM on the Web](https://www.ias.cs.tu-bs.de/publications/domtrust.pdf) (CCS'25)
+* [In the DOM We Trust: Exploring the Hidden Dangers of Reading from the DOM on the Web](https://www.ias.cs.tu-bs.de/publications/domtrust.pdf) (CCS'25) [[BIB](https://www.tu-braunschweig.de/index.php?eID=dumpFile&t=f&f=197608&token=9e50117caee6536982a00405ab7ac3125c0fcd66)]
 
 
 If you have used Foxhound in a publication and want us to list it, please [open an issue](https://github.com/SAP/project-foxhound/issues/new)!
