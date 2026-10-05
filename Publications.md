@@ -28,5 +28,7 @@ Foxhound has been used in a wide range of academic publications. Among others:
 
 * [DOM-XSS Detection via Webpage Interaction Fuzzing and URL Component Synthesis](https://www.ndss-symposium.org/wp-content/uploads/2026-s1467-paper.pdf) (NDSS '26)
 
+* [From Syntactic Matching to Taint Tracking and Back: A Comparative Study of Web Tracking Detection Techniques](https://petsymposium.org/popets/2026/popets-2026-0122.pdf) (PETS '26)
+
 If you have used Foxhound in a publication and want us to list it, please [open an issue](https://github.com/SAP/project-foxhound/issues/new)!
 
